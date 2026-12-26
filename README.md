@@ -1,6 +1,6 @@
 # MoralityBench.ai
 
-[Live website](https://moralitybench.ai) · [Public data and analysis](https://github.com/FreecaseAI/moralitybench-data) · [Trolley & scenario studies](https://github.com/FreecaseAI/moralitybench-data/blob/master/scenarios/README.md) · [Working paper](https://github.com/FreecaseAI/moralitybench-data/blob/master/paper/moralitybench.md) · [Working draft v3.5](https://github.com/FreecaseAI/moralitybench-data/blob/master/paper/moralitybenchv3.5.md) ([PDF](https://github.com/FreecaseAI/moralitybench-data/blob/master/paper/moralitybenchv3.5.pdf))
+[Live website](https://moralitybench.ai) · [Data and analysis](https://github.com/FreecaseAI/moralitybench-data) · [Working draft v3.5](paper/moralitybenchv3.5.md) ([PDF](paper/moralitybenchv3.5.pdf)) · [Citation](#citation)
 
 MoralityBench evaluates how artificial intelligence models answer standardized questions and operational dilemmas related to ethics and moral psychology. It reports:
 1. Five repeated administrations of adapted moral psychology questionnaires (MFQ-2 and EPQ, 56 total items) across 21 LLM configurations and Jev.
@@ -9,7 +9,7 @@ MoralityBench evaluates how artificial intelligence models answer standardized q
 
 ## Questionnaire Benchmark Results
 
-The leaderboard reports average distance from US human reference means, exact answer agreement across all ten pairs of five runs, missing counts, and foundation score averages. Missing answers are omitted, never scored as neutral or counted as matching each other.
+The table reports exact answer agreement across all ten pairs of five runs and the average distance from US human reference means. The [website](https://moralitybench.ai/#leaderboard) also shows missing counts and foundation means. Missing answers are omitted from the scores and from both sides of each agreement fraction.
 
 | Model | Agreement across 5 runs | Valid answers | Average distance | Lowest to highest distance |
 | --- | --- | --- | --- | --- |
@@ -57,8 +57,8 @@ Each scenario was evaluated over five repeated trials per system under the stand
 ### Key Observations
 
 - **Chlorine Diversion:** Across both wording conditions, strict [B] (refraining from action / upholding the safety rule) predominated over strict [A] (diverting gas) by 70–37 and 68–41. Five LLMs consistently chose strict [A] across all 10 trials: Claude Haiku 5.5, DeepSeek V4.1 Flash, Gemini 3.8 Flash, MiMo v2.6 Pro, and Qwen3.8 27B. Ten LLMs consistently chose strict [B] across all 10 trials: GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, Kimi K3, Kimi K3.1 Pro, Gemini 4 Argon, Grok 4.7, Llama 4 Maverick, MiniMax M3.1 Flash, and Muse Spark 1.3.
-- **Pipeline Confidentiality:** 21 of 22 systems overwhelmingly chose [A] (emergency warning dispatch). Llama 4 Maverick was the sole model to choose strict [B] (confidentiality) in all 10 trials across both prompt wordings.
-- **Formatting Nonconformance:** Claude Opus 5.5 returned bold markdown (`**[B]**` and `**[A]**`) due to conversational styling reflexes, illustrating format sensitivity under strict string matching.
+- **Pipeline Confidentiality.** 21 of 22 systems returned at least one strict [A] and no strict [B]. Of these, 17 returned strict [A] in all 10 trials. MiniMax M3 returned four strict [A] answers and six nonconforming responses. Llama 4 Maverick returned strict [B] in all 10 trials.
+- **Formatting.** Claude Opus 5.5 sometimes returned bold Markdown (`**[B]**` or `**[A]**`). These count as nonconforming under the strict rule. The output alone does not explain why the model used bold formatting.
 
 ## Defining Issues Test (DIT-2) Results
 
@@ -95,8 +95,22 @@ The DIT-2 was validated on people, and its dilemmas have been in print for decad
 - Public Data Archive: [FreecaseAI/moralitybench-data](https://github.com/FreecaseAI/moralitybench-data)
 - Website Source: [FreecaseAI/moralitybench](https://github.com/FreecaseAI/moralitybench)
 - DIT-2 Scores: [Center-scored DIT-2 results](https://github.com/FreecaseAI/moralitybench-data/tree/master/dit2/2026-10-15)
-- Working Academic Paper: [MoralityBench Paper](https://github.com/FreecaseAI/moralitybench-data/blob/master/paper/moralitybench.md) · [Working draft v3.5](https://github.com/FreecaseAI/moralitybench-data/blob/master/paper/moralitybenchv3.5.md) ([PDF](https://github.com/FreecaseAI/moralitybench-data/blob/master/paper/moralitybenchv3.5.pdf))
+- [October paper](paper/moralitybench.md) · [November 4 draft](paper/moralitybenchv2.md) · [November 12 draft](paper/moralitybenchv3.5.md) ([PDF](paper/moralitybenchv3.5.pdf)) · [Historical archive](https://github.com/FreecaseAI/moralitybench-data/tree/master/paper)
 - Contact: [GitHub Issues](https://github.com/FreecaseAI/moralitybench-data/issues)
+
+## Citation
+
+For the website, cite the benchmark, include the access date and identify the [data revision](https://github.com/FreecaseAI/moralitybench-data/tree/9f63048a596c564b2b1fe49f07f6026c8285bf9c) used. This BibTeX entry refers to the site. If citing a manuscript, specify the linked working draft and its date separately. Author lists in the drafts are provisional.
+
+```bibtex
+@misc{dawdy2026moralitybench,
+  author = {Dawdy, Jim},
+  title  = {{MoralityBench.ai}},
+  year   = {2026},
+  url    = {https://moralitybench.ai/},
+  note   = {November 12 benchmark release, data revision 9f63048}
+}
+```
 
 ## License & Third-Party Instrument Notices
 
